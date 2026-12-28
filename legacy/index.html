@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101315">
+  <meta name="description" content="Explore motorcycles and scooters in 3D, take a guided tour, and get a personalized ride-ready check with practical care tips.">
+  <title>Pangre — Know your two-wheeler</title>
+  <link rel="stylesheet" href="style.css?v=20261202i">
+</head>
+<body>
+  <header>
+    <button class="plate" id="home" title="Back to start"><span lang="ne">पाङ्ग्रे</span> Pangre</button>
+    <p id="bikeName">A little more confidence, every ride.</p>
+  </header>
+
+  <section id="start">
+    <div class="hero">
+      <p class="eyebrow">Your bike, understood</p>
+      <h1>Get to know the machine beneath you.</h1>
+      <p class="intro">Explore your motorcycle or scooter in 3D, get simple practical guidance, and build confidence one ride at a time.</p>
+    </div>
+    <div class="start-box">
+      <div class="picker">
+        <div class="model-card"><label for="model">CHOOSE A MODEL</label><select id="model"><optgroup label="Built-in learning models"><option value="fz-v2">Yamaha FZ-S FI V2.0</option><option value="sport-150">Sport 150 — Faired</option><option value="classic-350">Retro 350 — Classic roadster</option><option value="city-scooter">City scooter 125 — Step-through</option></optgroup><optgroup label="Your own model"><option value="vespa-obj">Vespa Scooter — Personal 3D Model</option><option value="duke-stl">KTM Duke — Personal STL Model</option></optgroup></select><span>Each model has its own 3D preview and parts</span></div>
+        <button id="open" class="primary">Explore this model <span aria-hidden="true">↗</span></button>
+      </div>
+      <p class="muted" id="startNote" style="margin:12px 0 0">Built-in learning models for Yamaha FZ, generic sport/retro/scooter styles, plus your downloaded Vespa OBJ and KTM Duke STL. Built-in shapes are illustrative; load your own GLB for a specific bike.</p>
+      <div class="garage" aria-label="Models in this prototype"><span>Yamaha FZ V2</span><span>Sport 150</span><span>Retro 350</span><span>City scooter 125</span><span>Vespa OBJ</span><span>KTM Duke STL</span></div>
+      <details class="buyer" id="buyer">
+        <summary>Buying a used bike or scooter? Open the 10-point checklist</summary>
+        <p class="muted">Tap each check you have done. Your progress is saved on this device.</p>
+        <div id="buyerList" class="buyer-list"></div>
+        <p class="muted" id="buyerNote" aria-live="polite"></p>
+      </details>
+    </div>
+  </section>
+
+  <main id="app" hidden>
+    <aside id="parts">
+      <p class="eyebrow">Interactive bike model</p>
+      <label for="search">Find a part</label>
+      <input id="search" type="search" placeholder="Try chain, plug, shocker" autocomplete="off">
+      <div id="partList"></div>
+    </aside>
+
+    <section id="stage">
+      <div class="stagehead"><h2 id="stageTitle">Explore in 3D</h2><p class="muted">Drag to rotate · scroll to zoom</p></div>
+      <div class="bar" id="views" role="group" aria-label="Model view">
+        <button data-view="diagram" class="on">Explore in 3D</button>
+        <button data-view="file">Load my own 3D model</button>
+      </div>
+      <div id="canvasBox"><div id="tip" hidden></div><div id="fileBox" hidden>
+        <label class="primary filebtn">Choose a .glb file<input type="file" id="glb" accept=".glb"></label>
+        <p id="fileMsg">Load a detailed model file to explore a specific bike. You can place your own part pins on it.</p>
+      </div>
+        <div id="tourCard" hidden aria-live="polite">
+          <p class="eyebrow">Guided tour <span id="tourProgress"></span></p>
+          <h3 id="tourTitle"></h3>
+          <p id="tourText"></p>
+          <div class="bar"><button id="tourNext" class="primary" type="button">Next</button><button id="tourEnd" type="button">End tour</button></div>
+        </div>
+      </div>
+      <div id="embed" hidden></div>
+      <div class="stagefoot"><div class="bar" id="tools">
+        <button id="xray" aria-pressed="false">See-through</button><button id="explode" aria-pressed="false">Pull apart</button>
+        <button id="pin" hidden aria-pressed="false">Pin part</button><button id="left">Left side</button><button id="right">Right side</button><button id="spin" aria-pressed="false">Spin</button><button id="tour" aria-pressed="false">Show me around</button><button id="reset">Reset view</button>
+      </div><p class="muted" id="stageNote"></p></div>
+    </section>
+
+    <aside id="side">
+      <div class="bar tabs" role="tablist"><button data-tab="part" class="on">Overview</button><button data-tab="ask">Quick help</button><button data-tab="ai">Ask AI</button><button data-tab="shops">Workshops</button><button data-tab="ride">Ride check</button></div>
+      <div class="tab" id="tab-part"></div>
+      <div class="tab" id="tab-ask" hidden><h2>What is your bike doing?</h2>
+        <form id="askForm"><input id="question" type="text" placeholder="Describe a symptom" aria-label="Describe the problem"><button class="primary">Check</button></form>
+        <div id="chips" class="chips"></div><div id="answer" aria-live="polite"></div>
+      </div>
+      <div class="tab" id="tab-ai" hidden><p class="eyebrow" id="aiStatus">Offline bike assistant</p><h2>Ask Pangre</h2>
+        <p>Ask about a part, a symptom, maintenance, mileage or buying used. Answers are grounded in this prototype's bike data.</p>
+        <form id="aiForm"><input id="aiQuestion" type="text" placeholder="e.g. How often should I lube the chain?" aria-label="Ask a bike question"><button class="primary">Ask</button></form>
+        <div id="aiChips" class="chips"></div>
+        <div id="aiAnswer" aria-live="polite"></div>
+        <p class="muted" id="aiFoot">Offline prototype. Set ASK_AI_URL in js/app.js to route questions to your own AI server.</p>
+      </div>
+      <div class="tab" id="tab-shops" hidden><h2>Find a workshop</h2>
+        <p>Search nearby motorcycle workshops. Your location is used only for this search.</p>
+        <button id="locate" class="primary">Use my location</button><button id="ktm">Central Kathmandu</button><div id="shopList" aria-live="polite"></div>
+      </div>
+      <div class="tab" id="tab-ride" hidden></div>
+    </aside>
+  </main>
+
+  <script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script><script src="vendor/GLTFLoader.js"></script>
+  <script src="js/data.js?v=20261202o"></script><script src="js/bike.js?v=20261202o"></script><script src="js/obj-loader.js?v=20261202o"></script><script src="js/stl-loader.js?v=20261202o"></script><script src="js/app.js?v=20261202o"></script>
+</body>
+</html>
